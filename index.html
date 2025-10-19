@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدوات المانهوا | كورونا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #c4b5fd;
+            --secondary: #1f2937;
+            --text: #f9fafb;
+            --light: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            --card-bg: rgba(17, 24, 39, 0.8);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4c1d95, #7c3aed, #8b5cf6);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            z-index: -1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #f0abfc, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: var(--primary-light);
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            display: block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        
+        .tool-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+        
+        .tool-description {
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .social-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        
+        .social-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .discord { background: linear-gradient(135deg, #5865F2, #4752C4); }
+        .tiktok { background: linear-gradient(135deg, #000000, #25F4EE, #FE2C55); }
+        .instagram { 
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
+        }
+        
+        .creator-section {
+            text-align: center;
+            padding: 25px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            animation: fadeIn 1s ease-out 0.5s both;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .creator-text {
+            color: #c4b5fd;
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .corona-name {
+            color: #f0abfc;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            text-shadow: 0 0 20px rgba(240, 171, 252, 0.5);
+        }
+        
+        /* الأنيميشنات */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(240, 171, 252, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(240, 171, 252, 0.9);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(240, 171, 252, 0.7);
+            }
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -8px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                gap: 20px;
+            }
+            
+            .social-link {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ادوات ترجمة المانهوا</h1>
+        <p class="subtitle">مجموعة أدوات متكاملة لمساعدة مترجمي المانهوا والويبتون ✨</p>
+    </header>
+    
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="tool-icon">
+                <i class="fas fa-file-archive"></i>
+            </div>
+            <h3 class="tool-title"> ضغط الفصول ZIP</h3>
+            <p class="tool-description">
+                أداة متكاملة لضغط صور الفصول في ملف ZIP واحد مع إمكانية إعادة الترتيب، المعاينة، والتحكم الكامل في المحتوى قبل التحميل
+            </p>
+            <a href="https://iku-11.github.io/Zip-manhewaChapters/" class="btn" target="_blank">
+                <i class="fas fa-rocket"></i>
+                استخدام الأداة
+            </a>
+        </div>
+        
+        <div class="tool-card">
+            <div class="tool-icon">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <h3 class="tool-title"> دمج الصور</h3>
+            <p class="tool-description">
+                دمج عدة صور في صورة واحدة طويلة مع الحفاظ على الجودة العالية والتحكم الكامل في الترتيب
+            </p>
+            <a href="https://iku-11.github.io/MergePage/" class="btn" target="_blank">
+                <i class="fas fa-rocket"></i>
+                استخدام الأداة
+            </a>
+        </div>
+        
+        <div class="tool-card">
+            <div class="tool-icon">
+                <i class="fas fa-file-pdf"></i>
+            </div>
+            <h3 class="tool-title"> تحويل إلى PDF</h3>
+            <p class="tool-description">
+                تحويل الصور إلى ملف PDF احترافي مع كل صورة في صفحة كاملة
+            </p>
+            <a href="https://iku-11.github.io/MergePage/" class="btn" target="_blank">
+                <i class="fas fa-rocket"></i>
+                استخدام الأداة
+            </a>
+        </div>
+    </div>
+    
+    <div class="social-section">
+        <h3 class="social-title">📱 تواصل معنا</h3>
+        <div class="social-links">
+            <a href="https://discord.gg/DpSWgn4GVm" class="social-link discord" target="_blank" title="ديسكورد">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="https://www.tiktok.com/@ikur_11?_t=ZS-90gE2chUTwG&_r=1" class="social-link tiktok" target="_blank" title="تيك توك">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.instagram.com/lkur_11?igsh=MWNqdXZxc3dkcXY5eA==" class="social-link instagram" target="_blank" title="انستغرام">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="creator-section">
+        <p class="creator-text">
+            تم الصنع بـ 💜 بواسطة <span class="corona-name">كورونا</span> ✨
+        </p>
+    </div>
+
+    <script>
+        // إضافة تأثيرات تفاعلية إضافية
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير عند التمرير على البطاقات
+            const cards = document.querySelectorAll('.tool-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // تأثير على أزرار التواصل
+            const socialLinks = document.querySelectorAll('.social-link');
+            socialLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.1) rotate(5deg)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1) rotate(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
